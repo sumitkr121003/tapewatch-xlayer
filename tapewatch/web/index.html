@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TapeWatch — Circuit Integrity &amp; Dependency Monitor (X Layer)</title>
+
+  <!-- Geist Sans (Vercel CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css">
+  <!-- JetBrains Mono (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="dark-theme">
+  <div id="app" class="dashboard-layout">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+            <path d="M7 7h10v10H7z"></path>
+            <circle cx="12" cy="12" r="2"></circle>
+            <path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">TAPEWATCH</span>
+          <span class="brand-badge">X LAYER</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active" data-page="overview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#register" class="nav-item" data-page="register">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          <span>Register Circuit</span>
+        </a>
+        <a href="#circuits" class="nav-item" data-page="circuit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Circuit Details</span>
+        </a>
+        <a href="#dependencies" class="nav-item" data-page="dependencies">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span>Dependency Explorer</span>
+        </a>
+        <a href="#history" class="nav-item" data-page="history">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Monitoring History</span>
+        </a>
+        <a href="#alerts" class="nav-item" data-page="alerts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>Alert Details</span>
+          <span class="nav-badge" id="nav-alert-badge" style="display:none;">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="chain-indicator">
+          <span class="chain-marker" aria-hidden="true"></span>
+          <div class="chain-info">
+            <span class="chain-name">OKX X Layer</span>
+            <span class="chain-id">Chain ID: 196</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN VIEWPORT ==================== -->
+    <main class="main-viewport">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-toggle" class="btn-icon mobile-only" aria-label="Toggle Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title-box">
+            <h1 id="page-title">Overview</h1>
+            <span id="page-subtitle" class="page-subtitle">On-chain circuit integrity &amp; dependency monitoring</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="sr-only" for="global-search">Search registered circuits</label>
+          <input id="global-search" class="form-control global-search" type="search" list="global-search-options" placeholder="Search circuits…" aria-label="Search registered circuits">
+          <datalist id="global-search-options"></datalist>
+          <div class="rpc-status-pill" title="Connection is checked when an on-chain request runs">
+            <span class="status-indicator configured" aria-hidden="true"></span>
+            <span class="rpc-label">RPC configured</span>
+          </div>
+          <button id="btn-quick-e2e" class="btn btn-outline btn-sm" title="Run live end-to-end demo flow on Circuit 5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Run E2E Demo</span>
+          </button>
+          <button id="btn-refresh-global" class="btn-icon" title="Refresh all data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast notifications container -->
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- Page Containers -->
+      <div class="content-scrollable">
+
+        <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+        <section id="page-overview" class="page-view active">
+
+          <!-- KPI Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Monitored Circuits</span>
+                <span class="stat-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"></rect></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-total-circuits">--</div>
+              <div class="stat-sub">
+                <span class="badge badge-healthy" id="stat-healthy-count">0 Healthy</span>
+                <span class="badge badge-warning" id="stat-changed-count">0 Changed</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Total Snapshots</span>
+                <span class="stat-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-total-snapshots">--</div>
+              <div class="stat-sub text-muted">Immutable cryptographic baselines</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Monitoring Checks</span>
+                <span class="stat-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-total-checks">--</div>
+              <div class="stat-sub text-muted">Automated &amp; manual rechecks</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Active Alerts</span>
+                <span class="stat-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-total-alerts">--</div>
+              <div class="stat-sub text-muted">Detected differences / mismatches</div>
+            </div>
+          </div>
+
+          <!-- Demo Banner -->
+          <div class="panel demo-banner">
+            <div class="demo-banner-content">
+              <div class="demo-badge">PART C DEMONSTRATION</div>
+              <h3>Live Circuit 5 Verification Pipeline</h3>
+              <p>Execute the complete end-to-end integration: Register Circuit 5 → Read X Layer → Resolve circuits 2, 3 and 1 → Save baseline → Run XOR tests → Recheck → Compare snapshots.</p>
+            </div>
+            <button id="btn-banner-demo" class="btn btn-primary btn-lg">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Execute Pipeline Now</span>
+            </button>
+          </div>
+
+          <!-- Monitored Circuits Table -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Monitored Circuits</h2>
+                <span class="panel-subtitle">State &amp; dependency monitoring across X Layer smart contracts</span>
+              </div>
+              <div class="panel-header-actions">
+                <a href="#register" class="btn btn-primary btn-sm">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>Register Circuit</span>
+                </a>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="table-overview-circuits">
+                <caption class="sr-only">Registered circuits and current health</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Circuit</th>
+                    <th scope="col">Processor Contract</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">I / O / State</th>
+                    <th scope="col">Declared / Expanded Gates</th>
+                    <th scope="col">Dependencies</th>
+                    <th scope="col">Last Block</th>
+                    <th scope="col">Monitoring / Schedule</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-overview-circuits">
+                  <tr><td colspan="9" class="text-center py-4 text-muted">Loading circuits...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Recent Monitoring Activity</h2>
+                <span class="panel-subtitle">Latest verification runs and comparison results</span>
+              </div>
+              <a href="#history" class="btn btn-secondary btn-sm">View Full History</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Recent monitoring checks</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Check ID</th>
+                    <th scope="col">Circuit</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Target Block</th>
+                    <th scope="col">Diff Summary</th>
+                    <th scope="col">Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-recent-checks">
+                  <tr><td colspan="6" class="text-center py-4 text-muted">Loading checks...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 2: REGISTER CIRCUIT ==================== -->
+        <section id="page-register" class="page-view">
+          <div class="page-container-narrow">
+
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-header-title">
+                  <h2>Register Circuit for Monitoring</h2>
+                  <span class="panel-subtitle">Capture an immutable on-chain baseline and start cryptographic verification</span>
+                </div>
+              </div>
+
+              <form id="form-register-circuit" class="form-standard">
+                <div class="form-group">
+                  <label for="reg-chain">Target Network</label>
+                  <input type="text" id="reg-chain" class="form-control" value="OKX X Layer Mainnet (Chain ID 196)" readonly>
+                  <span class="form-help">Chain ID 196 is strictly validated on every connection.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-rpc">JSON-RPC Endpoint</label>
+                  <input type="url" id="reg-rpc" class="form-control font-mono" value="https://rpc.xlayer.tech" required>
+                  <span class="form-help">Default official endpoint: https://rpc.xlayer.tech</span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-8">
+                    <label for="reg-processor">Processor Address</label>
+                    <input type="text" id="reg-processor" class="form-control font-mono" value="0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF" required>
+                    <span class="form-help">Tape processor smart contract address (0x...)</span>
+                  </div>
+                  <div class="form-group col-4">
+                    <label for="reg-circuit-id">Circuit ID</label>
+                    <input type="number" id="reg-circuit-id" class="form-control font-mono" value="5" min="0" required>
+                    <span class="form-help">Circuit ID index</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="reg-vectors">Test Vectors (JSON)</label>
+                    <div class="btn-group-sm">
+                      <button type="button" id="btn-load-preset-xor" class="btn btn-outline btn-xs">Preset: Circuit 5 XOR (2-bit)</button>
+                      <button type="button" id="btn-clear-vectors" class="btn btn-secondary btn-xs">Clear</button>
+                    </div>
+                  </div>
+                  <textarea id="reg-vectors" class="form-control font-mono" rows="6" spellcheck="false" required>[
+  {"input": "0x00", "expected": "0x00"},
+  {"input": "0x01", "expected": "0x01"},
+  {"input": "0x02", "expected": "0x01"},
+  {"input": "0x03", "expected": "0x00"}
+]</textarea>
+                  <span class="form-help">Array of {"input": "0x..", "expected": "0x.."} packed byte vectors evaluated directly on-chain.</span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" id="btn-submit-register" class="btn btn-primary btn-lg">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    <span>Capture Baseline &amp; Register</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Registration Progress Card -->
+            <div id="reg-progress-card" class="panel progress-card" style="display:none;">
+              <h3>Execution Pipeline</h3>
+              <div class="pipeline-steps">
+                <div class="pipe-step" id="step-1"><span class="step-num">1</span> Validate Chain 196 &amp; Pin Block</div>
+                <div class="pipe-step" id="step-2"><span class="step-num">2</span> Inspect Processor</div>
+                <div class="pipe-step" id="step-3"><span class="step-num">3</span> Read Circuit Metadata &amp; Netlist</div>
+                <div class="pipe-step" id="step-4"><span class="step-num">4</span> Resolve REF Dependencies</div>
+                <div class="pipe-step" id="step-5"><span class="step-num">5</span> Execute Test Vectors</div>
+                <div class="pipe-step" id="step-6"><span class="step-num">6</span> Save Baseline Snapshot</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 3: CIRCUIT DETAILS ==================== -->
+        <section id="page-circuit" class="page-view">
+
+          <!-- Circuit Header -->
+          <div class="circuit-header-card">
+            <div class="circuit-header-left">
+              <div class="circuit-badge-large" id="cd-circuit-badge">Circuit #5</div>
+              <div class="circuit-title-block">
+                <h2 id="cd-title">Circuit #5 (2-Input XOR)</h2>
+                <div class="circuit-meta-row">
+                  <span class="font-mono" id="cd-processor">0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff</span>
+                  <span class="divider">•</span>
+                  <span id="cd-chain">Chain ID: 196</span>
+                  <span class="divider">•</span>
+                  <span id="cd-created">Registered --</span>
+                </div>
+              </div>
+            </div>
+            <div class="circuit-header-right">
+              <div id="cd-health-badge" class="badge badge-lg badge-healthy">
+                <span class="pulse-dot"></span> Healthy
+              </div>
+              <button id="btn-recheck-circuit" class="btn btn-primary">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                <span>Run Check Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel" id="monitoring-controls-panel" style="margin-top:16px">
+            <div class="panel-header"><div><h2>Automatic Monitoring</h2><p class="text-muted">Scheduled verification runs from this application while its scheduler is active.</p></div></div>
+            <div class="panel-body" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+              <span id="monitoring-state" class="badge badge-secondary">Loading</span>
+              <label>Interval (minutes) <input id="monitoring-interval" type="number" min="5" max="10080" step="1" value="15" style="width:100px"></label>
+              <span>Next check: <strong id="monitoring-next-check">--</strong></span>
+              <span>Last attempted: <strong id="monitoring-last-attempt">--</strong></span>
+              <span>Last successful: <strong id="monitoring-last-success">--</strong></span>
+              <button id="btn-monitoring-toggle" class="btn btn-secondary">Pause</button>
+            </div>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-label">Inputs (nIn)</span>
+              <span class="metric-val" id="cd-nin">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Outputs (nOut)</span>
+              <span class="metric-val" id="cd-nout">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">State Bits (nState)</span>
+              <span class="metric-val" id="cd-nstate">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Declared Gates</span>
+              <span class="metric-val" id="cd-gates">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Expanded Gates</span>
+              <span class="metric-val" id="cd-expanded-gates">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Gate Count Match</span>
+              <span class="metric-val" id="cd-gate-match">--</span>
+            </div>
+          </div>
+
+          <!-- Cryptographic Hashes -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Cryptographic Hashes &amp; Block Provenance</h2>
+            </div>
+            <div class="key-value-list">
+              <div class="kv-row">
+                <span class="kv-key">Netlist SHA-256</span>
+                <span class="kv-val font-mono" id="cd-netlist-hash">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Dependency Closure Hash</span>
+                <span class="kv-val font-mono" id="cd-dep-hash">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Runtime Bytecode Hash</span>
+                <span class="kv-val font-mono" id="cd-bytecode-hash">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Latest Snapshot Block</span>
+                <span class="kv-val font-mono" id="cd-block">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Vector Evaluations -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Test Vector Evaluations (On-Chain)</h2>
+                <span class="panel-subtitle">Evaluated directly via Tape Processor eth_call</span>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Circuit test vector results</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Input Hex</th>
+                    <th scope="col">Expected Output</th>
+                    <th scope="col">Actual On-Chain Output</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-circuit-vectors">
+                  <tr><td colspan="4" class="text-center text-muted py-4">No test vectors</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Netlist Instructions -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Decoded Netlist Instructions</h2>
+                <span class="panel-subtitle">Binary netlist stream decoded according to Tape specification</span>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Decoded circuit netlist instructions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Offset</th>
+                    <th scope="col">Opcode</th>
+                    <th scope="col">Inputs / Signal Wire IDs</th>
+                    <th scope="col">Output Wire IDs</th>
+                    <th scope="col">REF Target</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-circuit-netlist">
+                  <tr><td colspan="5" class="text-center text-muted py-4">Loading netlist...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Snapshot History -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Snapshot History</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Circuit snapshot history</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Snapshot ID</th>
+                    <th scope="col">Block Number</th>
+                    <th scope="col">Block Hash</th>
+                    <th scope="col">Snapshot Canonical Hash</th>
+                    <th scope="col">Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-circuit-snapshots">
+                  <tr><td colspan="5" class="text-center text-muted py-4">Loading snapshots...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: DEPENDENCY EXPLORER ==================== -->
+        <section id="page-dependencies" class="page-view">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Cross-Contract Dependency Graph</h2>
+                <span class="panel-subtitle">Interactive directed acyclic graph (DAG) of recursive circuit references</span>
+              </div>
+              <div class="panel-header-actions">
+                <select id="select-graph-circuit" class="form-control form-control-sm">
+                  <option value="1">Circuit #5 (0xb04e...)</option>
+                </select>
+                <button id="btn-zoom-in"    class="btn btn-secondary btn-sm" title="Zoom In">+</button>
+                <button id="btn-zoom-out"   class="btn btn-secondary btn-sm" title="Zoom Out">−</button>
+                <button id="btn-zoom-reset" class="btn btn-secondary btn-sm" title="Reset View">Reset</button>
+                <button id="btn-zoom-fit" class="btn btn-secondary btn-sm" title="Fit graph to viewport">Fit View</button>
+                <button id="btn-zoom-export" class="btn btn-outline btn-sm" title="Export dependency graph as SVG">Export SVG</button>
+              </div>
+            </div>
+
+            <div class="dep-graph-stats-bar">
+              <div class="graph-stat-pill">
+                <span class="gsp-label">Graph Nodes:</span>
+                <span class="gsp-val" id="graph-node-count">4</span>
+              </div>
+              <div class="graph-stat-pill">
+                <span class="gsp-label">Expanded Primitive Gates:</span>
+                <span class="gsp-val" id="graph-gate-count">6</span>
+              </div>
+              <div class="graph-stat-pill">
+                <span class="gsp-label">Acyclic Check:</span>
+                <span id="graph-acyclic-status" class="badge badge-healthy">Checking…</span>
+              </div>
+              <div class="graph-stat-pill">
+                <span class="gsp-label">Max Depth Limit:</span>
+                <span id="graph-depth-status" class="badge badge-healthy">Checking…</span>
+              </div>
+            </div>
+
+            <div class="graph-viewport-container" id="graph-container">
+              <svg id="dep-svg-canvas" class="dep-svg"></svg>
+            </div>
+
+            <div class="graph-hint">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Tip: Click any node to inspect its primitive gates, signals, netlist SHA-256, and provenance block. Drag to pan. Scroll to zoom.</span>
+            </div>
+          </div>
+
+          <!-- Node Inspector -->
+          <div id="node-inspector-panel" class="panel node-inspector" style="display:none;">
+            <div class="panel-header">
+              <h3 id="inspect-title">Node Inspector</h3>
+              <button id="btn-close-inspector" class="btn-icon" title="Close inspector" aria-label="Close dependency inspector">&times;</button>
+            </div>
+            <div class="key-value-list">
+              <div class="kv-row">
+                <span class="kv-key">Node Key</span>
+                <span class="kv-val font-mono" id="inspect-key">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Processor Address</span>
+                <span class="kv-val font-mono" id="inspect-processor">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Circuit ID</span>
+                <span class="kv-val" id="inspect-cid">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Declared Gates</span>
+                <span class="kv-val" id="inspect-gates">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Expanded Gate Count</span>
+                <span class="kv-val" id="inspect-expanded">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Arity</span>
+                <span class="kv-val font-mono" id="inspect-arity">--</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Netlist Hash</span>
+                <span class="kv-val font-mono" id="inspect-hash">--</span>
+              </div>
+            </div>
+            <h4 class="mt-4 mb-2" style="padding: 0 20px;">Gate Instructions in this Subnet:</h4>
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Dependency subnet instructions</caption>
+                <thead>
+                  <tr><th scope="col">Offset</th><th scope="col">Opcode</th><th scope="col">Inputs</th><th scope="col">Output</th></tr>
+                </thead>
+                <tbody id="tbody-inspect-instructions"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 5: MONITORING HISTORY ==================== -->
+        <section id="page-history" class="page-view">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Monitoring Verification History</h2>
+                <span class="panel-subtitle">Comprehensive audit trail of snapshots, checks, and on-chain comparisons</span>
+              </div>
+              <div class="panel-header-actions history-filters">
+                <label class="sr-only" for="filter-history-from">From date</label>
+                <input id="filter-history-from" type="date" class="form-control form-control-sm" aria-label="Filter history from date">
+                <label class="sr-only" for="filter-history-to">To date</label>
+                <input id="filter-history-to" type="date" class="form-control form-control-sm" aria-label="Filter history to date">
+                <label class="sr-only" for="filter-history-circuit">Circuit ID or reference</label>
+                <input id="filter-history-circuit" type="search" class="form-control form-control-sm" placeholder="Circuit ID or reference" aria-label="Search circuit ID or reference">
+                <label class="sr-only" for="filter-history-status">Status</label>
+                <select id="filter-history-status" class="form-control form-control-sm" aria-label="Filter history by status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Healthy">Healthy / No Change / Baseline</option>
+                  <option value="Change detected">Change Detected</option>
+                  <option value="Test mismatch">Test Mismatch</option>
+                  <option value="Unable to verify">Unable to Verify</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Monitoring verification history</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Check ID</th>
+                    <th scope="col">Circuit Ref</th>
+                    <th scope="col">Target Processor</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Checked Block</th>
+                    <th scope="col">Diff Summary</th>
+                    <th scope="col">Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-full-history">
+                  <tr><td colspan="7" class="text-center text-muted py-4">Loading history...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 6: ALERT DETAILS ==================== -->
+        <section id="page-alerts" class="page-view">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h2>Circuit &amp; Dependency Alert Center</h2>
+                <span class="panel-subtitle">Cryptographic differences detected against registered baselines</span>
+              </div>
+            </div>
+
+            <div id="alerts-empty-state" class="empty-state" style="display:none;">
+              <div class="empty-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <h3>Zero Active Alerts</h3>
+              <p>All monitored circuits match their registered baseline hashes. No unauthorized netlist mutations or dependency alterations have been detected.</p>
+            </div>
+
+            <div class="table-responsive" id="alerts-table-container">
+              <table class="data-table">
+                <caption class="sr-only">Detected circuit and dependency alerts</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Alert ID</th>
+                    <th scope="col">Circuit</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Block</th>
+                    <th scope="col">Detected Changes</th>
+                    <th scope="col">Timestamp</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-alerts-list">
+                  <tr><td colspan="7" class="text-center text-muted py-4">Loading alerts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Alert Deep Dive -->
+          <div id="alert-detail-view" class="panel alert-detail-panel" style="display:none;">
+            <div class="panel-header">
+              <h3 id="alert-view-title">Alert Deep Dive</h3>
+              <button id="btn-close-alert-view" class="btn btn-secondary btn-sm">Close</button>
+            </div>
+
+            <div class="alert-diff-container">
+              <div class="alert-banner-header" id="alert-view-banner">
+                <span class="badge badge-warning" id="alert-view-status">Circuit changed</span>
+                <span class="font-mono" id="alert-view-circuit">Circuit #5</span>
+                <span class="text-muted" id="alert-view-time">--</span>
+              </div>
+
+              <div class="alert-block-comparison" aria-label="Pinned baseline and observed check blocks">
+                <section class="alert-block-card">
+                  <h4>Pinned Baseline</h4>
+                  <div class="kv-row"><span class="kv-key">Block</span><span id="alert-baseline-block" class="kv-val font-mono">Not captured</span></div>
+                  <div class="kv-row"><span class="kv-key">Block Hash</span><span id="alert-baseline-hash" class="kv-val font-mono">Not captured</span></div>
+                </section>
+                <section class="alert-block-card">
+                  <h4>Observed Check</h4>
+                  <div class="kv-row"><span class="kv-key">Block</span><span id="alert-checked-block" class="kv-val font-mono">Not captured</span></div>
+                  <div class="kv-row"><span class="kv-key">Block Hash</span><span id="alert-checked-hash" class="kv-val font-mono">Not captured</span></div>
+                </section>
+              </div>
+              <div class="diff-block">
+                <h4>Baseline vs Observed Values:</h4>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <caption class="sr-only">Fields changed between the pinned baseline and observed check</caption>
+                    <thead><tr><th scope="col" scope="col">Field</th><th scope="col" scope="col">Baseline</th><th scope="col" scope="col">Observed</th></tr></thead>
+                    <tbody id="tbody-alert-comparison"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="diff-block">
+                <h4>Detected Changes &amp; Explanations:</h4>
+                <div id="alert-view-changes" class="diff-list"></div>
+              </div>
+
+              <div class="diff-block">
+                <h4>Raw Check Details:</h4>
+                <pre id="alert-view-raw-json" class="code-preview"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.content-scrollable -->
+    </main>
+  </div><!-- /#app -->
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

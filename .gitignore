@@ -1,0 +1,67 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Temporary logs and files
+*.log
+*.tmp
+*.temp
+
+# Local SQLite/database files
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Browser automation output and Playwright caches
+playwright-report/
+test-results/
+playwright/.cache/
+artifacts/playwright/
+
+
+# Retained local rollback copies are not release source
+*.backup.*
+
+# Private research, evidence, development scripts, and local data stay local.
+/evidence/
+/design-reference/
+/scripts/
+/data/
+/design.md
+/TAPEWATCH_XLAYER_INTEGRATION/
+
+# Internal reports and submission materials stay private.
+/DEMO_SCRIPT.md
+/FINAL_RELEASE_REPORT.md
+/RELEASE_CHECKLIST.md
+/PHASE_*REPORT.md*
+/PHASE_*RELEASE_MANIFEST.md*
+/PHASE*_SCREENSHOTS.zip
+/FOLDER_CONSOLIDATION_REPORT.md
+/MVP_MILESTONE_REPORT.md
+/DESIGN_IMPLEMENTATION_REPORT.md
+/SUBMISSION_READINESS_REPORT.md
+/RECORDING_CHECKLIST.md
+/consolidation_manifest.json
+
+# Preserve local rollback copies.
+/README.md.backup.*
+/DESIGN_IMPLEMENTATION_REPORT.md.backup.*

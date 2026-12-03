@@ -1,0 +1,11 @@
+[project]
+name = "tapewatch"
+version = "0.1.0"
+description = "Read-only dependency-aware TapeOut circuit monitor for X Layer"
+requires-python = ">=3.11"
+
+[project.scripts]
+tapewatch = "tapewatch.cli:main"
+
+[tool.unittest]
+start-directory = "tests"

@@ -1,0 +1,372 @@
+{
+  "chain_id": 196,
+  "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+  "circuit_id": 5,
+  "block": {
+    "number": 76431707,
+    "tag": "0x48e415b",
+    "hash": "0xcdc4e1c7bfe67d5da42388dfa279a12ef121f1e32bd7862a1b0578c0503307b6"
+  },
+  "metadata": {
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 6
+  },
+  "netlist_hash": "0x17d4ad23c0af34a1e46e8bc870027e7d5deeca9afb227a2ecf44f23c990101de",
+  "netlist": [
+    {
+      "offset": 0,
+      "type": "REF",
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 2,
+      "nIn": 2,
+      "nOut": 1,
+      "inputs": [
+        2,
+        3
+      ],
+      "output_signals": [
+        4
+      ]
+    },
+    {
+      "offset": 37,
+      "type": "REF",
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 3,
+      "nIn": 2,
+      "nOut": 1,
+      "inputs": [
+        2,
+        3
+      ],
+      "output_signals": [
+        5
+      ]
+    },
+    {
+      "offset": 74,
+      "type": "REF",
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 1,
+      "nIn": 2,
+      "nOut": 1,
+      "inputs": [
+        4,
+        5
+      ],
+      "output_signals": [
+        6
+      ]
+    }
+  ],
+  "dependency_hash": "0xc4018a18f8e18c645dcc2b937a32951575e9a7cb7313590db7e52c9cf032e29d",
+  "dependencies": [
+    {
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 2,
+      "metadata": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "gateCount": 3
+      },
+      "netlist_hash": "0xa1baa04581066b9b3040c8f64f39c2b9083bed1313f132befd59ec5c54d7ad12",
+      "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "block": {
+        "number": 76431707,
+        "tag": "0x48e415b",
+        "hash": "0xcdc4e1c7bfe67d5da42388dfa279a12ef121f1e32bd7862a1b0578c0503307b6"
+      },
+      "expanded_gate_count": 3
+    },
+    {
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 1,
+      "metadata": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "gateCount": 2
+      },
+      "netlist_hash": "0xcdb4ae81ecb4181e12738217646182a3bcdad343fe80fd0e3602df6ab2a13ff2",
+      "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "block": {
+        "number": 76431707,
+        "tag": "0x48e415b",
+        "hash": "0xcdc4e1c7bfe67d5da42388dfa279a12ef121f1e32bd7862a1b0578c0503307b6"
+      },
+      "expanded_gate_count": 2
+    }
+  ],
+  "dependency_graph": {
+    "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff:2": {
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 2,
+      "metadata": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "gateCount": 3
+      },
+      "netlist_hash": "0xa1baa04581066b9b3040c8f64f39c2b9083bed1313f132befd59ec5c54d7ad12",
+      "netlist": [
+        {
+          "offset": 0,
+          "type": "NAND",
+          "a": 2,
+          "b": 2,
+          "output_signal": 4
+        },
+        {
+          "offset": 7,
+          "type": "NAND",
+          "a": 3,
+          "b": 4,
+          "output_signal": 5
+        },
+        {
+          "offset": 14,
+          "type": "NAND",
+          "a": 5,
+          "b": 4,
+          "output_signal": 6
+        }
+      ],
+      "dependencies": [],
+      "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expanded_gate_count": 3,
+      "expanded_gate_count_valid": true
+    },
+    "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff:3": {
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 3,
+      "metadata": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "gateCount": 1
+      },
+      "netlist_hash": "0x3eb39f75c08a6c865ca1efd145442eaf4eea48a7ac727e32516ae0f4a82b3bdb",
+      "netlist": [
+        {
+          "offset": 0,
+          "type": "NAND",
+          "a": 3,
+          "b": 2,
+          "output_signal": 4
+        }
+      ],
+      "dependencies": [],
+      "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expanded_gate_count": 1,
+      "expanded_gate_count_valid": true
+    },
+    "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff:1": {
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 1,
+      "metadata": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "gateCount": 2
+      },
+      "netlist_hash": "0xcdb4ae81ecb4181e12738217646182a3bcdad343fe80fd0e3602df6ab2a13ff2",
+      "netlist": [
+        {
+          "offset": 0,
+          "type": "NAND",
+          "a": 3,
+          "b": 2,
+          "output_signal": 4
+        },
+        {
+          "offset": 7,
+          "type": "NAND",
+          "a": 4,
+          "b": 4,
+          "output_signal": 5
+        }
+      ],
+      "dependencies": [],
+      "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expanded_gate_count": 2,
+      "expanded_gate_count_valid": true
+    },
+    "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff:5": {
+      "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+      "circuit_id": 5,
+      "metadata": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "gateCount": 6
+      },
+      "netlist_hash": "0x17d4ad23c0af34a1e46e8bc870027e7d5deeca9afb227a2ecf44f23c990101de",
+      "netlist": [
+        {
+          "offset": 0,
+          "type": "REF",
+          "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+          "circuit_id": 2,
+          "nIn": 2,
+          "nOut": 1,
+          "inputs": [
+            2,
+            3
+          ],
+          "output_signals": [
+            4
+          ]
+        },
+        {
+          "offset": 37,
+          "type": "REF",
+          "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+          "circuit_id": 3,
+          "nIn": 2,
+          "nOut": 1,
+          "inputs": [
+            2,
+            3
+          ],
+          "output_signals": [
+            5
+          ]
+        },
+        {
+          "offset": 74,
+          "type": "REF",
+          "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+          "circuit_id": 1,
+          "nIn": 2,
+          "nOut": 1,
+          "inputs": [
+            4,
+            5
+          ],
+          "output_signals": [
+            6
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+          "circuit_id": 2,
+          "metadata": {
+            "nIn": 2,
+            "nOut": 1,
+            "nState": 0,
+            "gateCount": 3
+          },
+          "netlist_hash": "0xa1baa04581066b9b3040c8f64f39c2b9083bed1313f132befd59ec5c54d7ad12",
+          "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "block": {
+            "number": 76431707,
+            "tag": "0x48e415b",
+            "hash": "0xcdc4e1c7bfe67d5da42388dfa279a12ef121f1e32bd7862a1b0578c0503307b6"
+          },
+          "expanded_gate_count": 3
+        },
+        {
+          "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+          "circuit_id": 3,
+          "metadata": {
+            "nIn": 2,
+            "nOut": 1,
+            "nState": 0,
+            "gateCount": 1
+          },
+          "netlist_hash": "0x3eb39f75c08a6c865ca1efd145442eaf4eea48a7ac727e32516ae0f4a82b3bdb",
+          "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "block": {
+            "number": 76431707,
+            "tag": "0x48e415b",
+            "hash": "0xcdc4e1c7bfe67d5da42388dfa279a12ef121f1e32bd7862a1b0578c0503307b6"
+          },
+          "expanded_gate_count": 1
+        },
+        {
+          "processor": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+          "circuit_id": 1,
+          "metadata": {
+            "nIn": 2,
+            "nOut": 1,
+            "nState": 0,
+            "gateCount": 2
+          },
+          "netlist_hash": "0xcdb4ae81ecb4181e12738217646182a3bcdad343fe80fd0e3602df6ab2a13ff2",
+          "dependency_hash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "block": {
+            "number": 76431707,
+            "tag": "0x48e415b",
+            "hash": "0xcdc4e1c7bfe67d5da42388dfa279a12ef121f1e32bd7862a1b0578c0503307b6"
+          },
+          "expanded_gate_count": 2
+        }
+      ],
+      "dependency_hash": "0x554118231b7b30adf2da1b3f9095d533afc8776a3d3f5237e1a90114f3746a53",
+      "expanded_gate_count": 6,
+      "expanded_gate_count_valid": true
+    }
+  },
+  "repeated_dependencies": [],
+  "expanded_gate_count": 6,
+  "expanded_gate_count_valid": true,
+  "implementation": {
+    "runtime_code_hash": "0x2ea683e275cbe6e51928a9bdefe80b6ff6a6a6e8535436bbe7eea02ee18306ae",
+    "runtime_code_bytes": 295
+  },
+  "test_vectors": [
+    {
+      "input": "0x00",
+      "expected": "0x00"
+    },
+    {
+      "input": "0x01",
+      "expected": "0x01"
+    },
+    {
+      "input": "0x02",
+      "expected": "0x01"
+    },
+    {
+      "input": "0x03",
+      "expected": "0x00"
+    }
+  ],
+  "test_results": [
+    {
+      "input": "0x00",
+      "expected": "0x00",
+      "actual": "0x00",
+      "matches": true
+    },
+    {
+      "input": "0x01",
+      "expected": "0x01",
+      "actual": "0x01",
+      "matches": true
+    },
+    {
+      "input": "0x02",
+      "expected": "0x01",
+      "actual": "0x01",
+      "matches": true
+    },
+    {
+      "input": "0x03",
+      "expected": "0x00",
+      "actual": "0x00",
+      "matches": true
+    }
+  ],
+  "snapshot_hash": "0x56e7d35c2480336ad2db97e4f06ed109d50199ca599705bc40acb3ebf52ee9cc",
+  "_fixture_info": {
+    "kind": "SYNTHETIC_FIXTURE",
+    "description": "Dependency removed: circuit 3 removed from dependencies",
+    "is_synthetic": true
+  }
+}
