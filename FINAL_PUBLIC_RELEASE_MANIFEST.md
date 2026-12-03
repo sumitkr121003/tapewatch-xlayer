@@ -1,10 +1,10 @@
-# TapeWatch Proposed Public Release Manifest
+# TapeWatch Public Release Manifest
 
-Proposed candidate inventory generated from `git ls-files --others --exclude-standard` after applying the current `.gitignore`. No files are staged, committed, or published. The manifest excludes itself from the count and byte total. This is an inventory for review, not security clearance.
+Inventory from `git ls-files --cached --others --exclude-standard`. Sizes and SHA-256 hashes describe the local file bytes. The manifest excludes itself from the table and totals.
 
-The public boundary includes application source and web assets, tests and fixtures, project metadata, the README, and architecture documentation. The entire `evidence/` tree, databases, design research, scripts, integration investigation archive, and internal reports remain local and ignored. The manifest itself is an explicit review document and is not included in its own totals.
+The payload includes project documentation, application source, tests, fixtures, and the static website. Private evidence, databases, research archives, and temporary files are excluded.
 
-**26 candidate files; 326,351 bytes.**
+**29 payload files totaling 349,720 bytes.**
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
@@ -34,5 +34,6 @@ The public boundary includes application source and web assets, tests and fixtur
 | `tests/test_live_xlayer.py` | 1,661 | `bbcef7569bf851d8a20e5e4d50d1813fa208a77eaa295c3256ac19123ec4b241` |
 | `tests/test_scheduler.py` | 12,634 | `398a0e284517ab2104e29676ba067308b65c7441a3d6f57ab4df63e0e13964ae` |
 | `tests/test_server.py` | 7,778 | `9b8adc8effce2e814ee33a51bd0ed198da00d205eee8a1bd11c9dd96a29d98c1` |
-
-Recompute this inventory and all hashes immediately before staging. A clean candidate list does not replace secret scanning or review of the exact staged files.
+| `website/index.html` | 9,564 | `cd30c96dc24700bebb40820f7fdd2b08f19a3bc29e8801f89b71a22ec13bc17b` |
+| `website/script.js` | 879 | `1d867abe42853f483f25ed8ed6c8db7cc649f7d3f234a2d3ef2b36b5883d7ae8` |
+| `website/styles.css` | 12,926 | `c1110736437d25bd2b483117d4cef6222158e9acfc0710fc7be4a2b51a68612c` |

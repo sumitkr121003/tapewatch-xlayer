@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="TapeWatch is a working prototype for read-only circuit integrity monitoring for TapeOut on X Layer.">
+  <title>TapeWatch — Circuit Integrity on X Layer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="TapeWatch home"><span class="brand-mark" aria-hidden="true">T</span><span>TapeWatch</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a><a href="#workflow">How it works</a>
+        <a class="nav-cta" href="https://github.com/sumitkr121003/tapewatch-xlayer" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero section-shell" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> X LAYER · MAINNET · CHAIN 196</div>
+        <h1>Circuit integrity,<br><span class="gradient-text">made observable.</span></h1>
+        <p class="hero-lede">Circuit Integrity Monitoring for TapeOut on X Layer.</p>
+        <p class="hero-body">Trace a circuit beyond its root. TapeWatch reads configured processor circuits, resolves their dependencies, and compares block-pinned snapshots—without submitting transactions.</p>
+        <div class="hero-actions"><a class="button button-primary" href="https://youtu.be/x60BCXS241k" target="_blank" rel="noopener noreferrer">Watch the demo <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/sumitkr121003/tapewatch-xlayer" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
+        <p class="prototype-note"><span aria-hidden="true">◆</span> A working prototype. The hosted application is not deployed.</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a root circuit connected to three dependencies">
+        <div class="visual-topline"><span>DEPENDENCY CLOSURE</span><span class="live-label"><i></i> READ ONLY</span></div>
+        <div class="graph">
+          <svg class="graph-lines" viewBox="0 0 520 300" aria-hidden="true"><path d="M260 106 C260 150 88 142 88 204"></path><path d="M260 106 V204"></path><path d="M260 106 C260 150 432 142 432 204"></path><circle cx="260" cy="151" r="3"></circle><circle cx="88" cy="179" r="3"></circle><circle cx="432" cy="179" r="3"></circle></svg>
+          <div class="circuit-node root-node"><span class="node-kicker">ROOT CIRCUIT</span><strong>Processor <b>·</b> Circuit 5</strong><span class="node-meta">X Layer <i>／</i> Block-pinned</span><span class="node-check">✓</span></div>
+          <div class="child-nodes"><div class="circuit-node child-node"><span class="node-kicker">REF DEPENDENCY</span><strong>Circuit 2</strong><span class="node-meta">Resolved</span></div><div class="circuit-node child-node"><span class="node-kicker">REF DEPENDENCY</span><strong>Circuit 3</strong><span class="node-meta">Resolved</span></div><div class="circuit-node child-node"><span class="node-kicker">REF DEPENDENCY</span><strong>Circuit 1</strong><span class="node-meta">Resolved</span></div></div>
+        </div>
+        <div class="visual-footer"><span><i class="legend-line"></i> Recursive references</span><span>Illustrative circuit map</span></div>
+      </div>
+      <div class="hero-footnote"><span>01 / INSPECT</span><span>02 / RESOLVE</span><span>03 / VERIFY</span><span>04 / MONITOR</span></div>
+    </section>
+    <section class="intro section-shell" id="about">
+      <div class="section-label">THE CHALLENGE</div><div class="intro-copy"><h2>A circuit is more than<br>its root processor.</h2><p>A TapeOut processor can reference other circuits through `REF` records. Looking at only one netlist can miss changes elsewhere in the dependency tree.</p><p>TapeWatch brings those relationships into one local view, then checks configured vectors and compares later reads against a saved baseline.</p></div>
+      <div class="chain-card"><span class="chain-icon" aria-hidden="true">⌁</span><span class="chain-label">NETWORK</span><strong>X Layer Mainnet</strong><span class="chain-divider"></span><div class="chain-details"><span>CHAIN ID <b>196</b></span><span>EXAMPLE <b>Circuit 5</b></span></div></div>
+    </section>
+    <section class="capabilities section-shell" id="capabilities">
+      <div class="section-heading"><div><div class="section-label">BUILT FOR CIRCUIT VISIBILITY</div><h2>From raw reads to<br><span class="muted-heading">useful signals.</span></h2></div><p>Read-only checks, stored locally. No wallet, signing key, or transaction flow.</p></div>
+      <div class="capability-grid">
+        <article class="capability-card"><span class="card-index">01</span><span class="card-icon" aria-hidden="true">⌕</span><h3>Circuit inspection</h3><p>Read configured processor metadata and decode circuit netlist records.</p><span class="card-tag">METADATA · NETLIST</span></article>
+        <article class="capability-card"><span class="card-index">02</span><span class="card-icon graph-icon" aria-hidden="true">⌘</span><h3>Dependency resolution</h3><p>Follow recursive `REF` relationships and explore the connected circuit graph.</p><span class="card-tag">RECURSIVE · REF</span></article>
+        <article class="capability-card"><span class="card-index">03</span><span class="card-icon" aria-hidden="true">⌗</span><h3>Test-vector verification</h3><p>Evaluate configured input vectors with read-only calls and compare expected outputs.</p><span class="card-tag">SAMPLED INPUTS</span></article>
+        <article class="capability-card"><span class="card-index">04</span><span class="card-icon" aria-hidden="true">◷</span><h3>Scheduled monitoring</h3><p>Run recurring checks while the local application and its scheduler are running.</p><span class="card-tag">LOCAL SCHEDULER</span></article>
+        <article class="capability-card"><span class="card-index">05</span><span class="card-icon" aria-hidden="true">⟲</span><h3>Change detection</h3><p>Compare block-pinned snapshots and report confirmed differences separately from RPC failures.</p><span class="card-tag">SNAPSHOTS · ALERTS</span></article>
+      </div><p class="capability-footnote">Configured vectors sample selected inputs; they do not prove behavior for every possible circuit input.</p>
+    </section>
+    <section class="workflow section-shell" id="workflow"><div class="workflow-heading"><div class="section-label">A CLEAR PATH THROUGH THE CLOSURE</div><h2>Inspect <span>→</span> Resolve <span>→</span><br class="mobile-break"> Verify <span>→</span> Monitor</h2></div><div class="workflow-grid"><article><span class="step-number">01</span><h3>Inspect</h3><p>Read processor metadata and the configured circuit at a pinned block.</p></article><article><span class="step-number">02</span><h3>Resolve</h3><p>Traverse recursive references and build the dependency closure.</p></article><article><span class="step-number">03</span><h3>Verify</h3><p>Evaluate configured vectors and save a deterministic snapshot baseline.</p></article><article><span class="step-number">04</span><h3>Monitor</h3><p>Compare later checks and distinguish changes from verification failures.</p></article></div></section>
+    <section class="cta-section section-shell"><div class="cta-orb" aria-hidden="true"></div><div class="section-label">TRY THE PROTOTYPE</div><h2>See the circuit<br><span class="gradient-text">behind the circuit.</span></h2><p>Watch the recorded walkthrough or explore the source and developer setup on GitHub.</p><div class="hero-actions"><a class="button button-primary" href="https://youtu.be/x60BCXS241k" target="_blank" rel="noopener noreferrer">Watch the demo <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/sumitkr121003/tapewatch-xlayer" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a></div><span class="cta-disclaimer">TapeWatch is a working prototype. No hosted application is currently offered.</span></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">T</span><span>TapeWatch</span></a><p>Read-only circuit integrity monitoring<br>for TapeOut on X Layer.</p><nav class="footer-links" aria-label="Project links"><a href="https://github.com/sumitkr121003/tapewatch-xlayer" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://youtu.be/x60BCXS241k" target="_blank" rel="noopener noreferrer">Demo video <span aria-hidden="true">↗</span></a><a href="https://x.com/TapeWatchHQ" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> TapeWatch · Working prototype</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
